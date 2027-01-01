@@ -31,7 +31,7 @@ if command -v hyprctl &>/dev/null && hyprctl monitors &>/dev/null 2>&1; then
 fi
 
 # 3. Генерим палитру
-"$SCRIPT_DIR/gen_colors.py" "$WALLPAPER" -o "$COLORS_JSON"
+# "$SCRIPT_DIR/gen_colors.py" "$WALLPAPER" -o "$COLORS_JSON"
 
 echo "✓ Обои: $(basename "$WALLPAPER")"
-echo "✓ Палитра обновлена"
+# echo "✓ Палитра обновлена"

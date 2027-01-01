@@ -26,10 +26,10 @@ Item {
     readonly property real buttonHeight: 36
 
     // ── Отступы ──────────────────────────────────────────────────────────────
-    readonly property real outerMargin: 12
-    readonly property real itemSpacing: 12
-    readonly property real sectionPadding: 12
-    readonly property real columnSpacing: 12
+    readonly property real outerMargin: Theme.spacingS
+    readonly property real itemSpacing: Theme.spacingS
+    readonly property real sectionPadding: Theme.spacingM
+    readonly property real columnSpacing: Theme.spacingS
 
     // ── Параметры дуги батареи ───────────────────────────────────────────────
     readonly property real ringThickness: 10

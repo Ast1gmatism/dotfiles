@@ -100,12 +100,12 @@ Item {
     }
 
     // ── Константы ────────────────────────────────────────────────────────────
-    readonly property real outerMargin: 12
-    readonly property real itemSpacing: 8
-    readonly property real sectionPadding: 12
+    readonly property real outerMargin: Theme.spacingS
+    readonly property real itemSpacing: Theme.spacingS
+    readonly property real sectionPadding: Theme.spacingM
 
-    readonly property real tileVerticalPadding: 9
-    readonly property real listItemPadding: 6
+    readonly property real tileVerticalPadding: Theme.spacingS
+    readonly property real listItemPadding: Theme.spacingS
 
     // ─────────────────────────────────────────────────────────────────────────
     RowLayout {

@@ -4,9 +4,9 @@ import QtQuick
 
 Singleton {
     // ── Роли: стекло (glassmorphism) ─────────────────────
-    readonly property color glassPanel:           Qt.alpha(Colors.palette.base, 0.20)
-    readonly property color glassContainer:       Qt.alpha(Colors.palette.base, 0.55)
-    readonly property color glassGroup:           Qt.alpha(Colors.palette.surface0, 0.70)
+    readonly property color glassPanel:           Qt.alpha(Colors.palette.base, 0.30)
+    readonly property color glassContainer:       Qt.alpha(Colors.palette.base, 0.25)
+    readonly property color glassGroup:           Qt.alpha(Colors.palette.surface0, 0.20)
     readonly property color glassSelect:          Qt.alpha(Colors.palette.base, 0.40)
     readonly property color glassBorder:          Qt.alpha(Colors.palette.text, 0.10)
 
