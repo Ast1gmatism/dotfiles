@@ -1,8 +1,8 @@
 pragma Singleton
+import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
 import Quickshell.Io
-import QtQuick
 
 Singleton {
     id: root

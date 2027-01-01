@@ -1,0 +1,8 @@
+singleton Bluetooth Bluetooth.qml
+singleton Clock Clock.qml
+singleton Keyboard Keyboard.qml
+singleton Network Network.qml
+singleton Power Power.qml
+singleton Prefs Prefs.qml
+singleton Session Session.qml
+singleton Volume Volume.qml

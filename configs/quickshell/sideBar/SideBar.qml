@@ -1,5 +1,5 @@
-import Quickshell
 import QtQuick
+import Quickshell
 import qs.sideBar.containers
 import qs.theme
 import qs.popups

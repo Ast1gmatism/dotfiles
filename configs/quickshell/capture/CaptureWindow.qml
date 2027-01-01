@@ -1,10 +1,10 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Shapes
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import Quickshell.Io
-import QtQuick
-import QtQuick.Controls
-import QtQuick.Shapes
 import qs.singletons
 import qs.components
 

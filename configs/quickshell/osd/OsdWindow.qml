@@ -1,6 +1,6 @@
+import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import QtQuick
 import qs.singletons
 import qs.theme
 
