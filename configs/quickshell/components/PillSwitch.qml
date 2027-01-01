@@ -11,8 +11,9 @@ Rectangle {
 
     readonly property int currentIndex: {
         for (let i = 0; i < options.length; i++)
-            if (options[i].value === current) return i
-        return 0
+            if (options[i].value === current)
+                return i;
+        return 0;
     }
     readonly property real segW: width / Math.max(options.length, 1)
 
@@ -32,7 +33,10 @@ Rectangle {
         color: Theme.accentColor
 
         Behavior on x {
-            NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+            NumberAnimation {
+                duration: 180
+                easing.type: Easing.OutCubic
+            }
         }
     }
 
@@ -62,12 +66,12 @@ Rectangle {
                     text: segment.modelData.label
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.iconL
-                    color: segment.isActive
-                        ? Theme.onAccentColor
-                        : (segment.hovered ? Theme.accentColor : Theme.foregroundColor)
+                    color: segment.isActive ? Theme.onAccentColor : (segment.hovered ? Theme.accentColor : Theme.foregroundColor)
 
                     Behavior on color {
-                        ColorAnimation { duration: 150 }
+                        ColorAnimation {
+                            duration: 150
+                        }
                     }
                 }
             }

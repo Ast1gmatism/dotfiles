@@ -32,9 +32,11 @@ ColumnLayout {
     property string name: ""
 
     function levelColor(v, warn, danger) {
-        if (v >= danger) return Theme.errorColor
-        if (v >= warn) return Theme.warningColor
-        return Theme.successColor
+        if (v >= danger)
+            return Theme.errorColor;
+        if (v >= warn)
+            return Theme.warningColor;
+        return Theme.successColor;
     }
 
     Item {

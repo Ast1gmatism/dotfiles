@@ -6,26 +6,26 @@ Singleton {
     id: root
 
     function lock() {
-        Quickshell.execDetached(["loginctl", "lock-session"])
+        Quickshell.execDetached(["loginctl", "lock-session"]);
     }
 
     function suspend() {
-        Quickshell.execDetached(["systemctl", "suspend"])
+        Quickshell.execDetached(["systemctl", "suspend"]);
     }
 
     function hibernate() {
-        Quickshell.execDetached(["systemctl", "hibernate"])
+        Quickshell.execDetached(["systemctl", "hibernate"]);
     }
 
     function logout() {
-        Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"])
+        Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"]);
     }
 
     function reboot() {
-        Quickshell.execDetached(["systemctl", "reboot"])
+        Quickshell.execDetached(["systemctl", "reboot"]);
     }
 
     function poweroff() {
-        Quickshell.execDetached(["systemctl", "poweroff"])
+        Quickshell.execDetached(["systemctl", "poweroff"]);
     }
 }

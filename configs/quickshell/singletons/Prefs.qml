@@ -50,52 +50,49 @@ Singleton {
 
         onFileChanged: reload()
         onLoaded: root.load(text())
-        onLoadFailed: (error) => root.loadFailed(error)
-        onSaveFailed: (error) => root.saveFailed(error)
+        onLoadFailed: error => root.loadFailed(error)
+        onSaveFailed: error => root.saveFailed(error)
     }
 
     // Приводим свойства к тому, что лежит в data. Пустые данные = умолчания.
     function load(data) {
-        root.reading = true
+        root.reading = true;
 
-        let settings = null
+        let settings = null;
         if (data !== "") {
             try {
-                settings = JSON.parse(data)
+                settings = JSON.parse(data);
             } catch (e) {
-                console.error("Prefs:", root.path, "— разбор не удался:", e)
+                console.error("Prefs:", root.path, "— разбор не удался:", e);
             }
         }
 
-        root.captureDir = settings && typeof settings.captureDir === "string"
-                          ? settings.captureDir : ""
-        root.captureMode = settings && typeof settings.captureMode === "string"
-                           ? settings.captureMode : "clipboard"
+        root.captureDir = settings && typeof settings.captureDir === "string" ? settings.captureDir : "";
+        root.captureMode = settings && typeof settings.captureMode === "string" ? settings.captureMode : "clipboard";
 
-        root.reading = false
+        root.reading = false;
     }
 
     function loadFailed(error) {
         if (error === FileViewError.FileNotFound) {
             // Файла нет: работаем на умолчаниях. Записывать его здесь нельзя —
             // он должен появиться только после реального изменения.
-            root.load("")
-            return
+            root.load("");
+            return;
         }
 
         // Файл есть, но прочитать нельзя (права, это каталог). Значения в памяти
         // не трогаем: лучше старое значение, чем тихо потерянное.
-        console.error("Prefs:", root.path, "— чтение не удалось:",
-                      FileViewError.toString(error))
+        console.error("Prefs:", root.path, "— чтение не удалось:", FileViewError.toString(error));
     }
 
     function saveFailed(error) {
-        console.error("Prefs:", root.path, "— запись не удалась:",
-                      FileViewError.toString(error))
+        console.error("Prefs:", root.path, "— запись не удалась:", FileViewError.toString(error));
     }
 
     function save() {
-        if (root.reading) return
+        if (root.reading)
+            return;
 
         // setText создаёт файл, если его нет (родительские каталоги тоже), и
         // ничего не делает, если на диске уже ровно этот текст.
@@ -103,7 +100,7 @@ Singleton {
             version: 1,
             captureDir: root.captureDir,
             captureMode: root.captureMode
-        }, null, 4) + "\n")
+        }, null, 4) + "\n");
     }
 
     onCaptureDirChanged: save()

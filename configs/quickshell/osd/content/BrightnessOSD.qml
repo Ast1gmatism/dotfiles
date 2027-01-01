@@ -11,7 +11,7 @@ Item {
     Row {
         anchors.centerIn: parent
         spacing: 12
-        
+
         Text {
             text: "󰃞"
             font.family: Theme.fontFamily
@@ -19,7 +19,7 @@ Item {
             color: Theme.brightnessColor
             anchors.verticalCenter: parent.verticalCenter
         }
-        
+
         Text {
             text: Math.round(root.value * 100) + "%"
             font.family: Theme.fontFamily

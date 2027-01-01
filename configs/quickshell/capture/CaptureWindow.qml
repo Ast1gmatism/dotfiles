@@ -18,36 +18,38 @@ Scope {
     property string pendingDest: "clipboard"
 
     function shoot(region, dest) {
-        if (root.fading || shotProcess.running) return   // снимок уже идёт
-        root.pendingRegion = region
-        root.pendingDest = dest
-        root.fading = true
+        // снимок уже идёт
+        if (root.fading || shotProcess.running)
+            return;
+        root.pendingRegion = region;
+        root.pendingDest = dest;
+        root.fading = true;
     }
 
     function closeAndCapture() {
-        root.active = false
-        root.fading = false
+        root.active = false;
+        root.fading = false;
 
-        var scriptPath = Qt.resolvedUrl("capture.sh").toString().replace("file://", "")
-        shotProcess.command = [scriptPath, root.pendingRegion,
-                               root.pendingDest, Prefs.captureDir]
-        shotProcess.running = true
+        var scriptPath = Qt.resolvedUrl("capture.sh").toString().replace("file://", "");
+        shotProcess.command = [scriptPath, root.pendingRegion, root.pendingDest, Prefs.captureDir];
+        shotProcess.running = true;
     }
 
     Process {
         id: shotProcess
         stderr: StdioCollector {
-            onStreamFinished: if (text.trim().length) console.warn("Capture:", text.trim())
+            onStreamFinished: if (text.trim().length)
+                console.warn("Capture:", text.trim())
         }
-        onExited: (code) => {
+        onExited: code => {
             // 3 — снимок сделан, но выбранной папки нет: capture.sh сохранил
             // в умолчание и сказал об этом. Забываем путь, чтобы не повторять
             // уведомление при каждом снимке.
             if (code === 3) {
-                console.warn("Capture: папка недоступна, вернулся к умолчанию")
-                Prefs.captureDir = ""
+                console.warn("Capture: папка недоступна, вернулся к умолчанию");
+                Prefs.captureDir = "";
             } else if (code !== 0) {
-                console.warn("Capture: capture.sh вышел с кодом", code)
+                console.warn("Capture: capture.sh вышел с кодом", code);
             }
         }
     }
@@ -55,8 +57,9 @@ Scope {
     IpcHandler {
         target: "screen"
         function capture() {
-            if (root.fading) return
-            root.active = !root.active
+            if (root.fading)
+                return;
+            root.active = !root.active;
         }
     }
 
@@ -69,22 +72,26 @@ Scope {
 
             function captureRegion(x, y, w, h) {
                 if (w < 1 || h < 1) {
-                    console.warn("Invalid selection: width/height < 1")
-                    return
+                    console.warn("Invalid selection: width/height < 1");
+                    return;
                 }
-                var geomRaw = Math.round(x) + "," + Math.round(y) + " " +
-                              Math.round(w) + "x" + Math.round(h)
-                root.shoot(geomRaw, notch.destination)
+                var geomRaw = Math.round(x) + "," + Math.round(y) + " " + Math.round(w) + "x" + Math.round(h);
+                root.shoot(geomRaw, notch.destination);
             }
 
             function captureFullscreen() {
-                root.shoot("", notch.destination)
+                root.shoot("", notch.destination);
             }
 
             readonly property string layerNamespace: "capture-overlay"
 
             color: "transparent"
-            anchors { top: true; left: true; right: true; bottom: true }
+            anchors {
+                top: true
+                left: true
+                right: true
+                bottom: true
+            }
 
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.exclusionMode: ExclusionMode.Ignore
@@ -98,7 +105,7 @@ Scope {
                 anchors.fill: parent
                 focus: true
                 Keys.onEscapePressed: if (!root.fading && !folderPicker.visible)
-                                            root.active = false
+                    root.active = false
             }
 
             Item {
@@ -132,18 +139,13 @@ Scope {
                 // белая линия вокруг неё не могут разойтись: поменяешь форму
                 // здесь — поменяется сразу везде.
                 readonly property string holePath: {
-                    var x = holeX, y = holeY, w = holeW, h = holeH
-                    return "M" + x + " " + y +
-                           " L" + (x + w) + " " + y +
-                           " L" + (x + w) + " " + (y + h) +
-                           " L" + x + " " + (y + h) + " Z"
+                    var x = holeX, y = holeY, w = holeW, h = holeH;
+                    return "M" + x + " " + y + " L" + (x + w) + " " + y + " L" + (x + w) + " " + (y + h) + " L" + x + " " + (y + h) + " Z";
                 }
 
                 // Внешний контур + вырез в одной строке: правило чётности
                 // превращает второй контур в дырку.
-                readonly property string shadePath:
-                    "M0 0 L" + width + " 0 L" + width + " " + height +
-                    " L0 " + height + " Z " + holePath
+                readonly property string shadePath: "M0 0 L" + width + " 0 L" + width + " " + height + " L0 " + height + " Z " + holePath
 
                 Shape {
                     id: shade
@@ -154,7 +156,9 @@ Scope {
                         fillColor: Qt.rgba(0, 0, 0, 0.4)
                         fillRule: ShapePath.OddEvenFill
                         strokeWidth: 0
-                        PathSvg { path: overlayRoot.shadePath }
+                        PathSvg {
+                            path: overlayRoot.shadePath
+                        }
                     }
 
                     // 2. рамка по тому же контуру, что и дырка.
@@ -164,7 +168,9 @@ Scope {
                         fillColor: "transparent"
                         strokeColor: "white"
                         strokeWidth: overlayRoot.hasSelection ? 1 : 0
-                        PathSvg { path: overlayRoot.holePath }
+                        PathSvg {
+                            path: overlayRoot.holePath
+                        }
                     }
                 }
 
@@ -176,41 +182,41 @@ Scope {
 
                     // Функция для жёсткого ограничения координат границами экрана
                     function clamp(val, min, max) {
-                        return Math.max(min, Math.min(val, max))
+                        return Math.max(min, Math.min(val, max));
                     }
 
-                    onPressed: (mouse) => {
+                    onPressed: mouse => {
                         // Фиксируем старт тоже с clamp'ом
-                        overlayRoot.startX = clamp(mouse.x, 0, overlayRoot.width)
-                        overlayRoot.startY = clamp(mouse.y, 0, overlayRoot.height)
-                        overlayRoot.curX = overlayRoot.startX
-                        overlayRoot.curY = overlayRoot.startY
-                        overlayRoot.hasSelection = false
-                        overlayRoot.selecting = true
+                        overlayRoot.startX = clamp(mouse.x, 0, overlayRoot.width);
+                        overlayRoot.startY = clamp(mouse.y, 0, overlayRoot.height);
+                        overlayRoot.curX = overlayRoot.startX;
+                        overlayRoot.curY = overlayRoot.startY;
+                        overlayRoot.hasSelection = false;
+                        overlayRoot.selecting = true;
                     }
 
-                    onPositionChanged: (mouse) => {
-                        if (!overlayRoot.selecting) return
+                    onPositionChanged: mouse => {
+                        if (!overlayRoot.selecting)
+                            return;
                         // Ограничиваем текущую позицию
-                        overlayRoot.curX = clamp(mouse.x, 0, overlayRoot.width)
-                        overlayRoot.curY = clamp(mouse.y, 0, overlayRoot.height)
+                        overlayRoot.curX = clamp(mouse.x, 0, overlayRoot.width);
+                        overlayRoot.curY = clamp(mouse.y, 0, overlayRoot.height);
 
-                        if (overlayRoot.selW > overlayRoot.minDragThreshold ||
-                            overlayRoot.selH > overlayRoot.minDragThreshold) {
-                            overlayRoot.hasSelection = true
+                        if (overlayRoot.selW > overlayRoot.minDragThreshold || overlayRoot.selH > overlayRoot.minDragThreshold) {
+                            overlayRoot.hasSelection = true;
                         }
                     }
 
                     onReleased: {
-                        overlayRoot.selecting = false
-                        if (!overlayRoot.hasSelection) return
+                        overlayRoot.selecting = false;
+                        if (!overlayRoot.hasSelection)
+                            return;
+                        var x = Math.round(overlayRoot.selX);
+                        var y = Math.round(overlayRoot.selY);
+                        var w = Math.round(overlayRoot.selW);
+                        var h = Math.round(overlayRoot.selH);
 
-                        var x = Math.round(overlayRoot.selX)
-                        var y = Math.round(overlayRoot.selY)
-                        var w = Math.round(overlayRoot.selW)
-                        var h = Math.round(overlayRoot.selH)
-
-                        captureRegion(x, y, w, h)
+                        captureRegion(x, y, w, h);
                     }
                 }
             }
@@ -237,9 +243,9 @@ Scope {
                 title: "Куда сохранять снимки"
                 startDir: Prefs.captureDir !== "" ? Prefs.captureDir : ""
 
-                onAccepted: (dir) => {
-                    Prefs.captureDir = dir
-                    keyHandler.forceActiveFocus()
+                onAccepted: dir => {
+                    Prefs.captureDir = dir;
+                    keyHandler.forceActiveFocus();
                 }
                 onCancelled: keyHandler.forceActiveFocus()
             }
@@ -258,8 +264,8 @@ Scope {
                 target: root
                 function onFadingChanged() {
                     if (root.fading) {
-                        grab.active = false
-                        fadeOut.start()
+                        grab.active = false;
+                        fadeOut.start();
                     }
                 }
             }
@@ -271,15 +277,16 @@ Scope {
 
             onVisibleChanged: {
                 if (visible) {
-                    grab.active = true
-                    keyHandler.forceActiveFocus()
+                    grab.active = true;
+                    keyHandler.forceActiveFocus();
                 }
             }
 
             Connections {
                 target: grab
                 function onActiveChanged() {
-                    if (!grab.active && !root.fading) root.active = false
+                    if (!grab.active && !root.fading)
+                        root.active = false;
                 }
             }
         }

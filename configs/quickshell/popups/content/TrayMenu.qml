@@ -6,7 +6,7 @@ Column {
     id: root
 
     property var menu
-    signal closeRequested()
+    signal closeRequested
 
     width: 180 // FIXME: должно зависеть от самого широкого элемента меню
     spacing: 2
@@ -48,9 +48,7 @@ Column {
             width: root.width
             height: 28
             radius: 6
-            color: mouseArea.containsMouse && entry.enabled
-                   ? Theme.hoverFillColor
-                   : "transparent"
+            color: mouseArea.containsMouse && entry.enabled ? Theme.hoverFillColor : "transparent"
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
@@ -70,8 +68,8 @@ Column {
                 enabled: entryDelegate.entry.enabled
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    entryDelegate.entry.triggered()
-                    root.closeRequested()
+                    entryDelegate.entry.triggered();
+                    root.closeRequested();
                 }
             }
         }

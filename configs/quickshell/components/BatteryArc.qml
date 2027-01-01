@@ -19,32 +19,25 @@ Item {
     readonly property real sweepRad: sweepDegrees * Math.PI / 180
 
     function lerpColor(c1, c2, t) {
-        return Qt.rgba(
-            c1.r + (c2.r - c1.r) * t,
-            c1.g + (c2.g - c1.g) * t,
-            c1.b + (c2.b - c1.b) * t,
-            c1.a + (c2.a - c1.a) * t
-        )
+        return Qt.rgba(c1.r + (c2.r - c1.r) * t, c1.g + (c2.g - c1.g) * t, c1.b + (c2.b - c1.b) * t, c1.a + (c2.a - c1.a) * t);
     }
 
     function ringColorAt(t) {
-        return t < 0.5
-            ? lerpColor(Theme.batteryGradientStart, Theme.batteryGradientMid, t / 0.5)
-            : lerpColor(Theme.batteryGradientMid, Theme.batteryGradientStart, (t - 0.5) / 0.5)
+        return t < 0.5 ? lerpColor(Theme.batteryGradientStart, Theme.batteryGradientMid, t / 0.5) : lerpColor(Theme.batteryGradientMid, Theme.batteryGradientStart, (t - 0.5) / 0.5);
     }
 
     Canvas {
         id: trackCanvas
         anchors.fill: parent
         onPaint: {
-            const ctx = getContext("2d")
-            ctx.reset()
-            ctx.lineWidth = root.thickness
-            ctx.lineCap = "round"
-            ctx.strokeStyle = Qt.rgba(205/255, 214/255, 244/255, 0.1)
-            ctx.beginPath()
-            ctx.arc(width / 2, height / 2, root.arcRadius, root.startAngle, root.startAngle + root.sweepRad)
-            ctx.stroke()
+            const ctx = getContext("2d");
+            ctx.reset();
+            ctx.lineWidth = root.thickness;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = Qt.rgba(205 / 255, 214 / 255, 244 / 255, 0.1);
+            ctx.beginPath();
+            ctx.arc(width / 2, height / 2, root.arcRadius, root.startAngle, root.startAngle + root.sweepRad);
+            ctx.stroke();
         }
     }
 
@@ -54,34 +47,36 @@ Item {
 
         Connections {
             target: Power
-            function onBatteryLevelChanged() { fillCanvas.requestPaint() }
+            function onBatteryLevelChanged() {
+                fillCanvas.requestPaint();
+            }
         }
 
         onPaint: {
-            const ctx = getContext("2d")
-            ctx.reset()
+            const ctx = getContext("2d");
+            ctx.reset();
 
-            const fillRatio = Math.max(0, Math.min(1, Power.batteryLevel / 100))
-            const totalSegs = root.segments
-            const filledSegs = Math.ceil(totalSegs * fillRatio)
+            const fillRatio = Math.max(0, Math.min(1, Power.batteryLevel / 100));
+            const totalSegs = root.segments;
+            const filledSegs = Math.ceil(totalSegs * fillRatio);
 
-            if (filledSegs <= 0) return
-
-            const segAngle = root.sweepRad / totalSegs
-            const overlap = segAngle * 0.15
+            if (filledSegs <= 0)
+                return;
+            const segAngle = root.sweepRad / totalSegs;
+            const overlap = segAngle * 0.15;
 
             for (let i = 0; i < filledSegs; i++) {
-                const t0 = i / totalSegs
-                const t1 = (i + 1) / totalSegs
-                const a0 = root.startAngle + segAngle * i - (i > 0 ? overlap : 0)
-                const a1 = root.startAngle + segAngle * (i + 1) + (i < filledSegs - 1 ? overlap : 0)
+                const t0 = i / totalSegs;
+                const t1 = (i + 1) / totalSegs;
+                const a0 = root.startAngle + segAngle * i - (i > 0 ? overlap : 0);
+                const a1 = root.startAngle + segAngle * (i + 1) + (i < filledSegs - 1 ? overlap : 0);
 
-                ctx.strokeStyle = root.ringColorAt((t0 + t1) / 2)
-                ctx.lineWidth = root.thickness
-                ctx.lineCap = (i === 0 || i === filledSegs - 1) ? "round" : "butt"
-                ctx.beginPath()
-                ctx.arc(width / 2, height / 2, root.arcRadius, a0, a1)
-                ctx.stroke()
+                ctx.strokeStyle = root.ringColorAt((t0 + t1) / 2);
+                ctx.lineWidth = root.thickness;
+                ctx.lineCap = (i === 0 || i === filledSegs - 1) ? "round" : "butt";
+                ctx.beginPath();
+                ctx.arc(width / 2, height / 2, root.arcRadius, a0, a1);
+                ctx.stroke();
             }
         }
     }
@@ -118,7 +113,7 @@ Item {
     }
 
     Component.onCompleted: {
-        trackCanvas.requestPaint()
-        fillCanvas.requestPaint()
+        trackCanvas.requestPaint();
+        fillCanvas.requestPaint();
     }
 }
