@@ -70,3 +70,8 @@ hl.bind(mainMod .. " + Down",  function() hl.dispatch(hl.dsp.focus({ workspace =
 
 hl.bind(mainMod .. " + SHIFT + Up",   function() hl.dispatch(hl.dsp.window.move({ workspace = targetWs("up") })) end)
 hl.bind(mainMod .. " + SHIFT + Down", function() hl.dispatch(hl.dsp.window.move({ workspace = targetWs("down") })) end)
+
+--------------------
+---- QUICKSHELL ----
+--------------------
+hl.bind("mouse:272", hl.dsp.global("quickshell:popupClickOutside"), { non_consuming = true })

@@ -17,9 +17,18 @@ Item {
 
     // ── Константы ────────────────────────────────────────────────────────────
     readonly property var profiles: [
-        { value: "saver",    label: "󰾆" },
-        { value: "balanced", label: "󰾅" },
-        { value: "perf",     label: "󰓅" }
+        {
+            value: "saver",
+            label: "󰾆"
+        },
+        {
+            value: "balanced",
+            label: "󰾅"
+        },
+        {
+            value: "perf",
+            label: "󰓅"
+        }
     ]
 
     readonly property real gaugeSize: 145
@@ -70,7 +79,7 @@ Item {
                     implicitHeight: root.buttonHeight
                     options: root.profiles
                     current: root.activeProfile
-                    onChanged: (v) => Power.setProfile(v)
+                    onChanged: v => Power.setProfile(v)
                 }
             }
         }
@@ -85,61 +94,13 @@ Item {
                 anchors.centerIn: parent
                 spacing: root.columnSpacing
 
-                // ── Слайдер яркости ──────────────────────────────────────────
-                Item {
-                    id: brightnessControl
-
-                    Layout.preferredWidth: 24
+                StyleSlider {
+                    icon: "󰖨"
                     Layout.preferredHeight: root.gaugeSize
                     Layout.alignment: Qt.AlignHCenter
-
-                    property bool isDragging: false
-                    readonly property real ratio: Power.brightness
-                    readonly property real availableTravel: Math.max(1, height - width)
-
-                    Rectangle {
-                        id: track
-                        anchors.fill: parent
-                        radius: width / 2
-                        color: Theme.subtleFillColor
-                        border.color: Theme.glassBorder
-                        border.width: 1
-
-                        Rectangle {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.bottom: parent.bottom
-                            height: parent.width + brightnessControl.ratio * brightnessControl.availableTravel
-                            radius: width / 2
-                            color: Theme.brightnessColor
-
-                            Behavior on height {
-                                enabled: !brightnessControl.isDragging
-                                NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
-                            }
-                        }
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-
-                        onPressed: (mouse) => {
-                            brightnessControl.isDragging = false
-                            setBrightnessFromY(mouse.y)
-                        }
-                        onPositionChanged: (mouse) => {
-                            if (pressed) brightnessControl.isDragging = true
-                            setBrightnessFromY(mouse.y)
-                        }
-                        onReleased: brightnessControl.isDragging = false
-
-                        function setBrightnessFromY(y) {
-                            const clampedY = Math.max(0, Math.min(brightnessControl.availableTravel, y))
-                            const newRatio = 1 - (clampedY / brightnessControl.availableTravel)
-                            Power.set(newRatio)
-                        }
-                    }
+                    value: Power.brightness
+                    accent: Theme.brightnessColor
+                    onMoved: v => Power.set(v)
                 }
 
                 // ── Кнопка RedShift ──────────────────────────────────────────
@@ -164,10 +125,12 @@ Item {
                         text: "󰖔"
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.iconS
-                        color: root.redshiftEnabled
-                            ? Theme.onAccentColor
-                            : (redshiftBtn.hovered ? Theme.redshiftColor : Theme.foregroundColor)
-                        Behavior on color { ColorAnimation { duration: 150 } }
+                        color: root.redshiftEnabled ? Theme.onAccentColor : (redshiftBtn.hovered ? Theme.redshiftColor : Theme.foregroundColor)
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 150
+                            }
+                        }
                     }
                 }
             }

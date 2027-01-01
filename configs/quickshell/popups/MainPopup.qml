@@ -6,8 +6,14 @@ import qs.theme
 
 PanelWindow {
     id: root
+
+    property Component component: null
+    property Item anchorItem: null
+    property real anchorCenterY: 0
+    readonly property bool open: component !== null
+
+    visible: open
     color: "transparent"
-    visible: false
     anchors {
         left: true
         right: true
@@ -15,50 +21,60 @@ PanelWindow {
         bottom: true
     }
     margins.left: Theme.sideBarWidth
-    mask: Region { item: background }
     exclusionMode: ExclusionMode.Ignore
+    mask: Region {
+        item: background
+    }
 
-    property var currentComponent: null
-    property var anchorItem: null
-    property real gap: 10
+    property bool sidebarHovered: false
 
-    readonly property int fadeDuration: 100
+    GlobalShortcut {
+        name: "popupClickOutside"
+        onPressed: {
+            if (root.open && !popupHover.hovered && !root.sidebarHovered)
+                root.close();
+        }
+    }
+
+    readonly property rect targetRect: {
+        const gap = Theme.spacingS;
+        const content = stack.currentItem;
+
+        if (!open || !content)
+            return Qt.rect(gap, anchorCenterY, 0, 0);
+
+        const w = content.implicitWidth;
+        const h = content.implicitHeight;
+        const maxY = root.screen.height - h - gap;
+        const y = Math.max(gap, Math.min(anchorCenterY - h / 2, maxY));
+        return Qt.rect(gap, y, w, h);
+    }
+
+    property rect geometry: targetRect
+
+    Behavior on geometry {
+        enabled: root.open
+        PropertyAnimation {
+            duration: Theme.popupMorphDuration
+            easing.type: Easing.OutQuint
+        }
+    }
 
     Rectangle {
         id: background
+        x: root.geometry.x
+        y: root.geometry.y
+        width: root.geometry.width
+        height: root.geometry.height
+
         color: Theme.glassContainer
         radius: Theme.popupBorderRadius
         border.width: Theme.popupBorderWidth
         border.color: Theme.glassBorder
         clip: true
 
-        implicitWidth: root.visible ? (stack.currentItem?.implicitWidth ?? 0) : 0
-        implicitHeight: root.visible ? (stack.currentItem?.implicitHeight ?? 0) : 0
-
-        readonly property real startY: root.anchorItem ? root.getItemRect(root.anchorItem).y : 0
-
-        x: root.gap
-
-        y: {
-            if (!root.visible || !root.anchorItem || !stack.currentItem) return startY
-            var rect = root.getItemRect(root.anchorItem)
-            var h = stack.currentItem.implicitHeight
-            var centerY = rect.y + rect.height / 2 - h / 2
-            var screenH = root.screen.height
-            return Math.max(root.gap, Math.min(centerY, screenH - h - root.gap))
-        }
-
-        Behavior on implicitWidth {
-            enabled: root.visible
-            NumberAnimation { duration: 400; easing.type: Easing.OutQuint }
-        }
-        Behavior on implicitHeight {
-            enabled: root.visible
-            NumberAnimation { duration: 400; easing.type: Easing.OutQuint }
-        }
-        Behavior on y {
-            enabled: root.visible
-            NumberAnimation { duration: 400; easing.type: Easing.OutQuint }
+        HoverHandler {
+            id: popupHover
         }
 
         StackView {
@@ -68,64 +84,47 @@ PanelWindow {
             replaceEnter: Transition {
                 NumberAnimation {
                     property: "opacity"
-                    from: 0; to: 1
-                    duration: root.fadeDuration
-                    easing.type: Easing.OutCubic
+                    from: 0
+                    to: 1
+                    duration: Theme.popupMorphDuration
+                    easing.type: Easing.OutQuint
                 }
             }
             replaceExit: Transition {
                 NumberAnimation {
                     property: "opacity"
-                    from: 1; to: 0
-                    duration: root.fadeDuration
-                    easing.type: Easing.InCubic
+                    from: 1
+                    to: 0
+                    duration: Theme.popupMorphDuration
+                    easing.type: Easing.OutQuint
                 }
             }
         }
     }
 
-    // ── Публичный API ──────────────────────────────────────────
-    function toggle(component, item, gapValue) {
-        if (!root.visible) {
-            _open(component, item, gapValue)
-        } else if (currentComponent === component) {
-            close()
-        } else {
-            _switch(component, item, gapValue)
-        }
+    function toggle(newComponent, item) {
+        if (component === newComponent && anchorItem === item)
+            close();
+        else
+            show(newComponent, item);
+    }
+
+    function show(newComponent, item) {
+        const wasOpen = open;
+
+        anchorItem = item;
+        anchorCenterY = item.mapToItem(null, 0, item.height / 2).y;
+        component = newComponent;
+
+        if (wasOpen)
+            stack.replace(newComponent);
+        else
+            stack.push(newComponent, StackView.Immediate);
     }
 
     function close() {
-        root.visible = false
-        root.currentComponent = null
-        root.anchorItem = null
-        stack.clear(StackView.Immediate)
-    }
-
-    function _open(component, item, gapValue) {
-        root.anchorItem = item
-        root.gap = gapValue ?? 8
-        root.currentComponent = component
-
-        root.visible = true
-        Qt.callLater(() => background.forceActiveFocus())
-
-        stack.push(component, StackView.Immediate)
-    }
-
-    function _switch(component, item, gapValue) {
-        root.anchorItem = item
-        root.gap = gapValue ?? 8
-        root.currentComponent = component
-
-        stack.replace(component)
-    }
-
-    function getItemRect(item) {
-        var pos = item.mapToItem(null, 0, 0)
-        return {
-            y: pos.y,
-            height: item.height
-        }
+        component = null;
+        anchorItem = null;
+        stack.clear(StackView.Immediate);
     }
 }

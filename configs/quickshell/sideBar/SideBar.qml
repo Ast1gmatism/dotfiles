@@ -7,6 +7,10 @@ import qs.popups
 PanelWindow {
     id: mainPanel
     color: Theme.glassPanel
+    readonly property bool hovered: sidebarHover.hovered
+    HoverHandler {
+        id: sidebarHover
+    }
 
     anchors {
         top: true
@@ -41,5 +45,6 @@ PanelWindow {
 
     MainPopup {
         id: mainPopup
+        sidebarHovered: mainPanel.hovered
     }
 }

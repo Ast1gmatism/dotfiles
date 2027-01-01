@@ -2,12 +2,13 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import qs.theme
+import qs.components
 
 Item {
     id: root
 
-    implicitWidth: 76       // FIXME:должно зависеть от дочки по аналогии с PowerWidget
-    implicitHeight: 230     // FIXME: тоже
+    implicitWidth: slidersSection.implicitWidth + 2 * Theme.spacingS
+    implicitHeight: slidersSection.implicitHeight + 2 * Theme.spacingS
 
     // ── Данные ───────────────────────────────────────────────────────────────
     property real volumeLevel: 65
@@ -19,75 +20,67 @@ Item {
     readonly property real columnSpacing: 12
 
     // ─────────────────────────────────────────────────────────────────────────
-    RowLayout {
-        anchors.fill: parent
-        anchors.margins: 16
-        spacing: 16
+    GlassSection {
+        id: slidersSection
+        anchors.centerIn: parent
 
-        // ═══════════════ Левая колонка (Слайдер громкости) ═══════════════
-        ColumnLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            spacing: 8
+        Layout.fillHeight: true
 
-            Text {
-                text: "Volume"
-                font.family: Theme.fontFamily
-                font.pixelSize: 12
-                color: Theme.mutedTextColor
-                Layout.alignment: Qt.AlignHCenter
-            }
+        RowLayout {
+            anchors.centerIn: parent
+            anchors.margins: 16
+            spacing: 16
 
-            Slider {
-                id: volumeSlider
+            // ═══════════════ Левая колонка (Слайдер громкости) ═══════════════
+
+            ColumnLayout {
+                Layout.fillWidth: true
                 Layout.fillHeight: true
-                Layout.preferredWidth: 24
-                Layout.alignment: Qt.AlignHCenter
+                spacing: 8
 
-                orientation: Qt.Vertical
-                from: 100
-                to: 0
-                value: root.volumeLevel
-                padding: 0
-                enabled: !root.isMuted
+                // Slider {
+                //     id: volumeSlider
+                //     Layout.fillHeight: true
+                //     Layout.preferredWidth: 24
+                //     Layout.alignment: Qt.AlignHCenter
 
-                onValueChanged: root.volumeLevel = value
+                //     orientation: Qt.Vertical
+                //     from: 100
+                //     to: 0
+                //     value: root.volumeLevel
+                //     padding: 0
+                //     enabled: !root.isMuted
 
-                background: Rectangle {
-                    x: volumeSlider.availableWidth / 2 - width / 2
-                    width: 6
-                    height: volumeSlider.availableHeight
-                    radius: 3
-                    color: Theme.hoverFillColor
+                //     onValueChanged: root.volumeLevel = value
 
-                    Rectangle {
-                        width: parent.width
-                        height: (1 - volumeSlider.visualPosition) * parent.height
-                        y: parent.height - height
-                        radius: 3
-                        color: root.isMuted ? Theme.disabledTextColor : Theme.volumeColor
-                    }
-                }
+                //     background: Rectangle {
+                //         x: volumeSlider.availableWidth / 2 - width / 2
+                //         width: 6
+                //         height: volumeSlider.availableHeight
+                //         radius: 3
+                //         color: Theme.hoverFillColor
 
-                handle: Rectangle {
-                    x: (volumeSlider.availableWidth - width) / 2
-                    y: volumeSlider.visualPosition * (volumeSlider.availableHeight - height)
-                    width: 14
-                    height: 14
-                    radius: 7
-                    color: volumeSlider.pressed ? Theme.volumeColor : Theme.foregroundColor
-                    border.color: root.isMuted ? Theme.foregroundColor : Theme.volumeColor
-                    border.width: 1
-                }
-            }
+                //         Rectangle {
+                //             width: parent.width
+                //             height: (1 - volumeSlider.visualPosition) * parent.height
+                //             y: parent.height - height
+                //             radius: 3
+                //             color: root.isMuted ? Theme.disabledTextColor : Theme.volumeColor
+                //         }
+                //     }
 
-            Text {
-                text: root.isMuted ? "0%" : Math.round(root.volumeLevel) + "%"
-                font.family: Theme.fontFamily
-                font.pixelSize: 12
-                font.weight: Font.DemiBold
-                color: Theme.foregroundColor
-                Layout.alignment: Qt.AlignHCenter
+                //     handle: Rectangle {
+                //         x: (volumeSlider.availableWidth - width) / 2
+                //         y: volumeSlider.visualPosition * (volumeSlider.availableHeight - height)
+                //         width: 14
+                //         height: 14
+                //         radius: 7
+                //         color: volumeSlider.pressed ? Theme.volumeColor : Theme.foregroundColor
+                //         border.color: root.isMuted ? Theme.foregroundColor : Theme.volumeColor
+                //         border.width: 1
+                //     }
+                // }
+                StyleSlider {}
             }
         }
     }
