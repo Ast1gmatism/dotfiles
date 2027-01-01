@@ -4,7 +4,6 @@ import qs.theme
 Rectangle {
     id: root
 
-    property bool interactive: true
     property bool active: false
 
     property color normalColor: "transparent"
@@ -17,12 +16,11 @@ Rectangle {
 
     property int animDuration: 120
 
-    signal clicked()
-    property bool hovered: hoverHandler.hovered
+    signal clicked
+    property bool hovered: enabled && hoverHandler.hovered
 
     HoverHandler {
         id: hoverHandler
-        enabled: root.interactive
     }
 
     radius: 10
@@ -30,20 +28,20 @@ Rectangle {
     border.width: 1
     border.color: active ? activeBorderColor : (hovered ? hoverBorderColor : normalBorderColor)
 
-    Behavior on color { ColorAnimation { duration: root.animDuration } }
-    Behavior on border.color { ColorAnimation { duration: root.animDuration } }
-
-    Loader {
-        id: mouseLoader
-        anchors.fill: parent
-        active: root.interactive
-        sourceComponent: Component {
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.clicked()
-            }
+    Behavior on color {
+        ColorAnimation {
+            duration: root.animDuration
         }
+    }
+    Behavior on border.color {
+        ColorAnimation {
+            duration: root.animDuration
+        }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.clicked()
     }
 }

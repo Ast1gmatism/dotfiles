@@ -23,14 +23,14 @@ Item {
         id: trackCanvas
         anchors.fill: parent
         onPaint: {
-            const ctx = getContext("2d")
-            ctx.reset()
-            ctx.lineWidth = root.thickness
-            ctx.lineCap = "round"
-            ctx.strokeStyle = root.trackColor
-            ctx.beginPath()
-            ctx.arc(width / 2, height / 2, root.radius, root.startAngle, root.startAngle + root.sweepRad)
-            ctx.stroke()
+            const ctx = getContext("2d");
+            ctx.reset();
+            ctx.lineWidth = root.thickness;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = root.trackColor;
+            ctx.beginPath();
+            ctx.arc(width / 2, height / 2, root.radius, root.startAngle, root.startAngle + root.sweepRad);
+            ctx.stroke();
         }
     }
 
@@ -38,24 +38,24 @@ Item {
         id: fillCanvas
         anchors.fill: parent
         onPaint: {
-            const ctx = getContext("2d")
-            ctx.reset()
+            const ctx = getContext("2d");
+            ctx.reset();
 
-            const fillSweep = root.sweepRad * Math.max(0, Math.min(1, root.value))
-            if (fillSweep <= 0) return
-
-            ctx.strokeStyle = root.fillColor
-            ctx.lineWidth = root.thickness
-            ctx.lineCap = "round"
-            ctx.beginPath()
-            ctx.arc(width / 2, height / 2, root.radius, root.startAngle, root.startAngle + fillSweep)
-            ctx.stroke()
+            const fillSweep = root.sweepRad * Math.max(0, Math.min(1, root.value));
+            if (fillSweep <= 0)
+                return;
+            ctx.strokeStyle = root.fillColor;
+            ctx.lineWidth = root.thickness;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.arc(width / 2, height / 2, root.radius, root.startAngle, root.startAngle + fillSweep);
+            ctx.stroke();
         }
     }
 
     function repaint() {
-        trackCanvas.requestPaint()
-        fillCanvas.requestPaint()
+        trackCanvas.requestPaint();
+        fillCanvas.requestPaint();
     }
 
     onWidthChanged: repaint()

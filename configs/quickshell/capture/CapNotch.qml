@@ -10,9 +10,9 @@ Item {
     property string media: "photo"
     property bool collapsed: false
 
-    signal closeRequested()
-    signal captureFullscreenRequested()
-    signal pickFolderRequested()
+    signal closeRequested
+    signal captureFullscreenRequested
+    signal pickFolderRequested
 
     readonly property int pad: Theme.containerPadding
     readonly property int r: (content.height + pad * 2) / 2
@@ -23,7 +23,10 @@ Item {
 
     y: collapsed ? -height - Theme.spacingM : 0
     Behavior on y {
-        NumberAnimation { duration: 200; easing.type: Easing.OutQuad }
+        NumberAnimation {
+            duration: 200
+            easing.type: Easing.OutQuad
+        }
     }
 
     // ── Фигура чёлки ──────────────────────────────────────────────────────────
@@ -40,12 +43,16 @@ Item {
             startY: 0
 
             PathQuad {
-                relativeX: notch.r; relativeY: notch.r
-                relativeControlX: notch.r; relativeControlY: 0
+                relativeX: notch.r
+                relativeY: notch.r
+                relativeControlX: notch.r
+                relativeControlY: 0
             }
             PathQuad {
-                relativeX: notch.r; relativeY: notch.r
-                relativeControlX: 0; relativeControlY: notch.r
+                relativeX: notch.r
+                relativeY: notch.r
+                relativeControlX: 0
+                relativeControlY: notch.r
             }
 
             PathLine {
@@ -54,12 +61,16 @@ Item {
             }
 
             PathQuad {
-                relativeX: notch.r; relativeY: -notch.r
-                relativeControlX: notch.r; relativeControlY: 0
+                relativeX: notch.r
+                relativeY: -notch.r
+                relativeControlX: notch.r
+                relativeControlY: 0
             }
             PathQuad {
-                relativeX: notch.r; relativeY: -notch.r
-                relativeControlX: 0; relativeControlY: -notch.r
+                relativeX: notch.r
+                relativeY: -notch.r
+                relativeControlX: 0
+                relativeControlY: -notch.r
             }
         }
     }
@@ -74,14 +85,14 @@ Item {
         implicitHeight: 32
         radius: Theme.radiusM
 
-        normalColor: "transparent"
-        hoverColor: Theme.hoverFillColor
-
         opacity: show ? 1.0 : 0.0
         clip: true
 
         Behavior on opacity {
-            NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+            NumberAnimation {
+                duration: 200
+                easing.type: Easing.OutCubic
+            }
         }
 
         Text {
@@ -93,7 +104,10 @@ Item {
             scale: btn.show ? 1.0 : 0.8
 
             Behavior on scale {
-                NumberAnimation { duration: 200; easing.type: Easing.OutExpo }
+                NumberAnimation {
+                    duration: 200
+                    easing.type: Easing.OutExpo
+                }
             }
         }
     }
@@ -115,24 +129,35 @@ Item {
             PillSwitch {
                 width: 140
                 options: [
-                    { value: "clipboard", label: "\uf0c5" },
-                    { value: "file",      label: "\uf0c7" },
-                    { value: "both",      label: "\uf0c5/\uf0c7" }
+                    {
+                        value: "clipboard",
+                        label: "\uf0c5"
+                    },
+                    {
+                        value: "file",
+                        label: "\uf0c7"
+                    },
+                    {
+                        value: "both",
+                        label: "\uf0c5/\uf0c7"
+                    }
                 ]
                 current: notch.destination
-                onChanged: (v) => notch.destination = v
+                onChanged: v => notch.destination = v
             }
 
             Item {
                 id: dirSlot
-                readonly property bool open: notch.destination === "file"
-                                           || notch.destination === "both"
+                readonly property bool open: notch.destination === "file" || notch.destination === "both"
 
                 width: open ? Theme.iconXL * 2 + Theme.spacingS : 0
                 height: 32
 
                 Behavior on width {
-                    NumberAnimation { duration: 250; easing.type: Easing.OutExpo }
+                    NumberAnimation {
+                        duration: 250
+                        easing.type: Easing.OutExpo
+                    }
                 }
 
                 IconButton {
@@ -140,7 +165,6 @@ Item {
                     anchors.leftMargin: Theme.spacingS
                     anchors.verticalCenter: parent.verticalCenter
                     show: dirSlot.open
-                    interactive: dirSlot.open
                     icon: "\uf07b"
                     onClicked: notch.pickFolderRequested()
                 }
@@ -150,11 +174,17 @@ Item {
         PillSwitch {
             width: 100
             options: [
-                { value: "photo", label: "\uf03e" },
-                { value: "video", label: "\uf03d" }
+                {
+                    value: "photo",
+                    label: "\uf03e"
+                },
+                {
+                    value: "video",
+                    label: "\uf03d"
+                }
             ]
             current: notch.media
-            onChanged: (v) => notch.media = v
+            onChanged: v => notch.media = v
             // TODO: режим видеозаписи
         }
 

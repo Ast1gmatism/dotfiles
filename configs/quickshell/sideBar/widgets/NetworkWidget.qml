@@ -1,16 +1,14 @@
 import QtQuick
 import qs.singletons
 import qs.components
+import qs.popups.content
 import qs.theme
 
-Item {
-    implicitWidth: btn.width
-    implicitHeight: btn.height
+Widget {
+    popup: BluetoothPopup {} //FIXME: заглушка
 
-    StyleButton {
-        id: btn
-        buttonVisible: Network.hasAdapter
-        iconSource: {
+    StyleIcon {
+        icon.source: {
             if (!Network.isEnabled)
                 return Theme.iconsPath + "wifi/off.svg";
             if (!Network.isConnected)
@@ -21,6 +19,5 @@ Item {
                 return Theme.iconsPath + "wifi/medium.svg";
             return Theme.iconsPath + "wifi/high.svg";
         }
-        onClicked: console.log("WiFi") // TODO: network popup
     }
 }

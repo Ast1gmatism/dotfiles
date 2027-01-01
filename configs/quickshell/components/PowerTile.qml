@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.theme
-import qs.components
 
 HoverSurface {
     id: tile
@@ -13,17 +12,12 @@ HoverSurface {
 
     signal confirmed
 
-    // HoverSurface.interactive: false исключает создание встроенного
-    // MouseArea (см. HoverSurface.qml — Loader.active: interactive) —
-    // весь жест удержания целиком обрабатывает наш собственный tileArea ниже.
-    interactive: false
-    hovered: tileArea.containsMouse
     clip: true
 
-    readonly property color activeColor: dangerous ? Theme.errorColor : Theme.accentColor
+    readonly property color accent: dangerous ? Theme.errorColor : Theme.accentColor
 
-    hoverColor: Qt.rgba(activeColor.r, activeColor.g, activeColor.b, 0.08)
-    hoverBorderColor: Qt.rgba(activeColor.r, activeColor.g, activeColor.b, 0.25)
+    hoverColor: Qt.rgba(accent.r, accent.g, accent.b, 0.08)
+    hoverBorderColor: Qt.rgba(accent.r, accent.g, accent.b, 0.25)
 
     property real verticalPadding: 9
     implicitHeight: tileLabel.implicitHeight + verticalPadding * 2
@@ -32,35 +26,22 @@ HoverSurface {
     property real holdT: 0
     property bool confirmationPending: false
 
-    property int fillEasingType: Easing.OutCubic
-
-    // ── Визуальный тюнинг эффекта заливки ────────────────────────────────────
-    // Вынесено в property, чтобы можно было подбирать значения снаружи,
-    // не залезая внутрь Canvas.onPaint.
-    property real particleBaseOffset: 8        // отступ первой частицы от края волны
-    property real particleSpacing: 14          // расстояние между соседними частицами
-    property real particlePulseAmplitude: 0.6  // амплитуда пульсации радиуса частиц
-    property real crestLineWidth: 1.5          // толщина линии гребня волны
-
     NumberAnimation {
         id: fillAnim
         target: tile
         property: "holdT"
-        from: 0; to: 1
+        from: 0
+        to: 1
         duration: Math.round(tile.baseDuration * tile.weight)
-        easing.type: tile.fillEasingType
+        easing.type: Easing.OutCubic
 
         onFinished: {
-            tile.confirmationPending = true
+            tile.confirmationPending = true;
 
-            // Сначала — визуальный отклик, потом сам вызов действия.
-            // confirmed() обязан оставаться неблокирующим
-            // (Quickshell.execDetached, а не синхронный вызов) — иначе
-            // flash и сброс заливки визуально подвиснут на время его работы.
-            flashRect.opacity = 0.4
-            flashAnim.start()
+            flashRect.opacity = 0.4;
+            flashAnim.start();
 
-            tile.holdT = 0
+            tile.holdT = 0;
         }
     }
 
@@ -76,92 +57,91 @@ HoverSurface {
         // через toString(), который отдаёт "#RRGGBB" без альфа-канала —
         // прозрачность потерялась бы. Строка собирается вручную намеренно.
         function rgba(c, alpha) {
-            return "rgba(" + Math.round(c.r * 255) + "," +
-                              Math.round(c.g * 255) + "," +
-                              Math.round(c.b * 255) + "," + alpha + ")"
+            return "rgba(" + Math.round(c.r * 255) + "," + Math.round(c.g * 255) + "," + Math.round(c.b * 255) + "," + alpha + ")";
         }
 
         onPaint: {
-            var ctx = getContext("2d")
-            ctx.clearRect(0, 0, width, height)
+            var ctx = getContext("2d");
+            ctx.clearRect(0, 0, width, height);
 
-            var p = tile.holdT
-            if (p <= 0.001) return
-
-            ctx.save()
+            var p = tile.holdT;
+            if (p <= 0.001)
+                return;
+            ctx.save();
 
             // 1. Клип по скруглённой форме тайла
-            var r = tile.radius
-            ctx.beginPath()
-            ctx.moveTo(r, 0); ctx.lineTo(width - r, 0)
-            ctx.arcTo(width, 0, width, r, r)
-            ctx.lineTo(width, height - r)
-            ctx.arcTo(width, height, width - r, height, r)
-            ctx.lineTo(r, height)
-            ctx.arcTo(0, height, 0, height - r, r)
-            ctx.lineTo(0, r)
-            ctx.arcTo(0, 0, r, 0, r)
-            ctx.closePath()
-            ctx.clip()
+            var r = tile.radius;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(width - r, 0);
+            ctx.arcTo(width, 0, width, r, r);
+            ctx.lineTo(width, height - r);
+            ctx.arcTo(width, height, width - r, height, r);
+            ctx.lineTo(r, height);
+            ctx.arcTo(0, height, 0, height - r, r);
+            ctx.lineTo(0, r);
+            ctx.arcTo(0, 0, r, 0, r);
+            ctx.closePath();
+            ctx.clip();
 
-            var edgeX = p * width
-            var amp = 2.5 * Math.sin(p * Math.PI)
-            var c = tile.activeColor
+            var edgeX = p * width;
+            var amp = 2.5 * Math.sin(p * Math.PI);
+            var c = tile.accent;
 
             // 2. Основная полупрозрачная заливка
-            ctx.beginPath()
-            ctx.moveTo(0, 0)
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
             for (var y = 0; y <= height; y += 4) {
-                var wob = Math.sin((y / height) * Math.PI * 3 + phase) * amp
-                ctx.lineTo(edgeX + wob, y)
+                var wob = Math.sin((y / height) * Math.PI * 3 + phase) * amp;
+                ctx.lineTo(edgeX + wob, y);
             }
-            ctx.lineTo(0, height)
-            ctx.closePath()
-            ctx.fillStyle = rgba(c, 0.26)
-            ctx.fill()
+            ctx.lineTo(0, height);
+            ctx.closePath();
+            ctx.fillStyle = rgba(c, 0.26);
+            ctx.fill();
 
             // 3. Плавающие частицы позади волны
-            ctx.fillStyle = rgba(c, 0.5)
+            ctx.fillStyle = rgba(c, 0.5);
             for (var i = 1; i <= 4; i++) {
-                var distX = tile.particleBaseOffset + i * tile.particleSpacing
+                var distX = 8 + i * 14;
                 if (edgeX > distX) {
-                    var bx = edgeX - distX + 4 * Math.sin(phase * 1.5 + i)
-                    var by = (height / 2) + (height / 3) * Math.sin(phase + i * 2.0)
-                    var br = 1.0 + tile.particlePulseAmplitude * Math.cos(phase + i)
+                    var bx = edgeX - distX + 4 * Math.sin(phase * 1.5 + i);
+                    var by = (height / 2) + (height / 3) * Math.sin(phase + i * 2.0);
+                    var br = 1.0 + 0.6 * Math.cos(phase + i);
 
-                    ctx.beginPath()
-                    ctx.arc(bx, by, br, 0, 2 * Math.PI)
-                    ctx.fill()
+                    ctx.beginPath();
+                    ctx.arc(bx, by, br, 0, 2 * Math.PI);
+                    ctx.fill();
                 }
             }
 
             // 4. Тонкая линия гребня волны — отдельный путь, не связанный
             // с контуром заливки, поэтому линия не обводит углы/дно фигуры.
-            ctx.beginPath()
-            var startWob = Math.sin((0 / height) * Math.PI * 3 + phase) * amp
-            ctx.moveTo(edgeX + startWob, 0)
+            ctx.beginPath();
+            var startWob = Math.sin((0 / height) * Math.PI * 3 + phase) * amp;
+            ctx.moveTo(edgeX + startWob, 0);
             for (var wy = 4; wy <= height; wy += 4) {
-                var waveWob = Math.sin((wy / height) * Math.PI * 3 + phase) * amp
-                ctx.lineTo(edgeX + waveWob, wy)
+                var waveWob = Math.sin((wy / height) * Math.PI * 3 + phase) * amp;
+                ctx.lineTo(edgeX + waveWob, wy);
             }
-            ctx.lineWidth = tile.crestLineWidth
-            ctx.strokeStyle = rgba(c, 0.8)
-            ctx.stroke()
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = rgba(c, 0.8);
+            ctx.stroke();
 
-            ctx.restore()
+            ctx.restore();
         }
 
         NumberAnimation on phase {
             running: fillAnim.running
             loops: Animation.Infinite
-            from: 0; to: Math.PI * 2
+            from: 0
+            to: Math.PI * 2
             duration: 500
         }
         onPhaseChanged: requestPaint()
     }
 
     onHoldTChanged: fillCanvas.requestPaint()
-    onActiveColorChanged: fillCanvas.requestPaint()
 
     Rectangle {
         id: flashRect
@@ -180,8 +160,8 @@ HoverSurface {
         easing.type: Easing.OutExpo
 
         onFinished: {
-            tile.confirmationPending = false
-            tile.confirmed()
+            tile.confirmationPending = false;
+            tile.confirmed();
         }
     }
 
@@ -200,12 +180,12 @@ HoverSurface {
                 text: tile.icon
                 font.family: Theme.fontFamily
                 font.pixelSize: 14
-                color: tile.dangerous
-                    ? (tile.hovered
-                       ? tile.activeColor
-                       : Qt.rgba(tile.activeColor.r, tile.activeColor.g, tile.activeColor.b, 0.7))
-                    : (tile.hovered ? tile.activeColor : Theme.mutedTextColor)
-                Behavior on color { ColorAnimation { duration: 120 } }
+                color: tile.dangerous ? (tile.hovered ? tile.accent : Qt.rgba(tile.accent.r, tile.accent.g, tile.accent.b, 0.7)) : (tile.hovered ? tile.accent : Theme.mutedTextColor)
+                Behavior on color {
+                    ColorAnimation {
+                        duration: 120
+                    }
+                }
             }
         }
 
@@ -224,27 +204,16 @@ HoverSurface {
     MouseArea {
         id: tileArea
         anchors.fill: parent
-        hoverEnabled: true
+
         cursorShape: Qt.PointingHandCursor
 
-        onPressed: {
-            if (tile.confirmationPending)
-                return
-            tile.holdT = 0
-            fillAnim.start()
-        }
-
-        onReleased: {
-            if (fillAnim.running) {
-                fillAnim.stop()
-                tile.holdT = 0
-            }
-        }
-
-        onCanceled: {
-            if (fillAnim.running) {
-                fillAnim.stop()
-                tile.holdT = 0
+        onPressedChanged: {
+            if (pressed) {
+                if (!tile.confirmationPending)
+                    fillAnim.start();
+            } else if (fillAnim.running) {
+                fillAnim.stop();
+                tile.holdT = 0;
             }
         }
     }

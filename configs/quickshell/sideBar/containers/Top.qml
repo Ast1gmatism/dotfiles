@@ -47,7 +47,7 @@ Item {
 
         Item {
             width: Theme.sideBarWidth
-            height: inner.height + pad
+            height: inner.height + pad * 2
 
             Shape {
                 preferredRendererType: Shape.CurveRenderer
@@ -62,7 +62,7 @@ Item {
                     }
                     PathLine {
                         relativeX: 0
-                        relativeY: inner.height + pad - r
+                        relativeY: inner.height + pad * 2 - r
                     }
                     PathQuad {
                         relativeX: -r
@@ -82,6 +82,7 @@ Item {
             Column {
                 id: inner
                 anchors.top: parent.top
+                anchors.topMargin: pad
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 0
 

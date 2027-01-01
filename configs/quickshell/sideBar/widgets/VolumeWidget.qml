@@ -4,19 +4,11 @@ import qs.popups.content
 import qs.components
 import qs.theme
 
-Item {
-    id: root
-    implicitWidth: btn.width
-    implicitHeight: btn.height
+Widget {
+    popup: VolumePopup {}
 
-    Component {
-        id: volumeContent
-        VolumePopup {}
-    }
-
-    StyleButton {
-        id: btn
-        iconSource: {
+    StyleIcon {
+        icon.source: {
             if (!Volume.audioSink)
                 return "";
             if (Volume.isMuted)
@@ -27,6 +19,5 @@ Item {
                 return Theme.iconsPath + "volume/low.svg";
             return Theme.iconsPath + "volume/high.svg";
         }
-        onClicked: mainPopup.toggle(volumeContent, root, 10)
     }
 }

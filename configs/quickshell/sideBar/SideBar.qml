@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import qs.sideBar.containers
+import qs.components
 import qs.theme
 import qs.popups
 
@@ -8,6 +9,7 @@ PanelWindow {
     id: mainPanel
     color: Theme.glassPanel
     readonly property bool hovered: sidebarHover.hovered
+    property Item hoveredWidget: null
     HoverHandler {
         id: sidebarHover
     }
@@ -41,6 +43,9 @@ PanelWindow {
             left: parent.left
             right: parent.right
         }
+    }
+    HoverIndicator {                    // после Top, Center и Bottom
+        target: mainPanel.hoveredWidget ?? mainPopup.anchorItem
     }
 
     MainPopup {

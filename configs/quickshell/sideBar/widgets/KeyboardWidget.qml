@@ -1,8 +1,12 @@
 import QtQuick
+import Quickshell
 import qs.singletons
 import qs.components
 
-StyleText {
-    text: Keyboard.layout
-    onClicked: console.log("Keyboard clicked")
+Widget {
+    onClicked: Quickshell.execDetached(["hyprctl", "switchxkblayout", "current", "next"])
+
+    StyleText {
+        text: Keyboard.layout
+    }
 }

@@ -4,19 +4,11 @@ import qs.popups.content
 import qs.components
 import qs.theme
 
-Item {
-    id: root
-    implicitWidth: btn.width
-    implicitHeight: btn.height
+Widget {
+    popup: PowerPopup {}
 
-    Component {
-        id: powerContent
-        PowerPopup {}
-    }
-
-    StyleButton {
-        id: btn
-        iconSource: {
+    StyleIcon {
+        icon.source: {
             const p = Power.batteryLevel;
             if (!Power.isCharging && p < 10)
                 return Theme.iconsPath + "battery/critical.svg";
@@ -30,12 +22,9 @@ Item {
                 return Theme.iconsPath + "battery/high.svg";
             return Theme.iconsPath + "battery/full.svg";
         }
-        onClicked: mainPopup.toggle(powerContent, root, 10)
     }
-
     Rectangle {
-        x: 23
-        y: 3
+        x: 12
         width: 6
         height: 6
         radius: 3

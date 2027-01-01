@@ -40,51 +40,56 @@ Item {
     // Родителя считаем из строки, а не из FolderListModel: на корне его
     // parentFolder отдаёт пустой URL, и «Вверх» уезжал в путь "".
     readonly property string parentDir: {
-        var p = cwd.replace(/\/+$/, "")          // "/home/" → "/home", "/" → ""
-        var i = p.lastIndexOf("/")
-        return i > 0 ? p.substring(0, i) : "/"
+        var p = cwd.replace(/\/+$/, "");          // "/home/" → "/home", "/" → ""
+        var i = p.lastIndexOf("/");
+        return i > 0 ? p.substring(0, i) : "/";
     }
 
     // Вверх можно, пока не стоим на корне.
     readonly property bool canGoUp: cwd !== "" && cwd !== "/"
 
     readonly property string homeDir: {
-        var u = StandardPaths.writableLocation(StandardPaths.HomeLocation).toString()
-        if (u.indexOf("file://") === 0) u = decodeURIComponent(u.substring(7))
-        return u
+        var u = StandardPaths.writableLocation(StandardPaths.HomeLocation).toString();
+        if (u.indexOf("file://") === 0)
+            u = decodeURIComponent(u.substring(7));
+        return u;
     }
 
     signal accepted(string dir)
-    signal cancelled()
+    signal cancelled
 
     function open() {
-        cwd = startDir !== "" && startDir !== undefined ? startDir : homeDir
-        visible = true
-        forceActiveFocus()
+        cwd = startDir !== "" && startDir !== undefined ? startDir : homeDir;
+        visible = true;
+        forceActiveFocus();
     }
 
     function accept() {
         // Пустой путь — это не «папка не выбрана», а сломанное состояние:
         // записать его нельзя, а неотличим он от «ничего не меняли».
-        if (picker.cwd === "") return
-        visible = false
-        picker.accepted(picker.cwd)
+        if (picker.cwd === "")
+            return;
+        visible = false;
+        picker.accepted(picker.cwd);
     }
 
     function cancel() {
-        visible = false
-        picker.cancelled()
+        visible = false;
+        picker.cancelled();
     }
 
     function goUp() {
-        if (!canGoUp) return
-        cwd = picker.parentDir
+        if (!canGoUp)
+            return;
+        cwd = picker.parentDir;
     }
 
     Keys.onEscapePressed: picker.cancel()
 
     // Глушим клики по тому, что лежит под панелью.
-    MouseArea { anchors.fill: parent }
+    MouseArea {
+        anchors.fill: parent
+    }
 
     FolderListModel {
         id: folders
@@ -108,8 +113,12 @@ Item {
 
         Text {
             id: panelTitle
-            anchors { top: parent.top; left: parent.left
-                      topMargin: Theme.spacingM; leftMargin: Theme.spacingM }
+            anchors {
+                top: parent.top
+                left: parent.left
+                topMargin: Theme.spacingM
+                leftMargin: Theme.spacingM
+            }
             text: picker.title
             font.family: Theme.fontFamily
             font.pixelSize: Theme.textTitle
@@ -117,14 +126,17 @@ Item {
         }
 
         HoverSurface {
-            anchors { top: panelTitle.top; right: parent.right
-                      rightMargin: Theme.spacingM }
+            anchors {
+                top: panelTitle.top
+                right: parent.right
+                rightMargin: Theme.spacingM
+            }
             implicitWidth: upLabel.implicitWidth + 28
             implicitHeight: Theme.widgetHeight
             radius: Theme.radiusM
             normalColor: Theme.subtleFillColor
             hoverColor: Theme.hoverFillColor
-            interactive: picker.canGoUp
+            enabled: picker.canGoUp
             onClicked: picker.goUp()
 
             Text {
@@ -139,15 +151,24 @@ Item {
 
         Rectangle {
             id: pathRow
-            anchors { top: panelTitle.bottom; left: parent.left; right: parent.right
-                      topMargin: Theme.spacingS
-                      leftMargin: Theme.spacingM; rightMargin: Theme.spacingM }
+            anchors {
+                top: panelTitle.bottom
+                left: parent.left
+                right: parent.right
+                topMargin: Theme.spacingS
+                leftMargin: Theme.spacingM
+                rightMargin: Theme.spacingM
+            }
             height: Theme.widgetHeight
             radius: Theme.radiusM
             color: Theme.subtleFillColor
 
             Text {
-                anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
+                anchors {
+                    fill: parent
+                    leftMargin: 10
+                    rightMargin: 10
+                }
                 verticalAlignment: Text.AlignVCenter
                 text: picker.cwd
                 font.family: Theme.fontFamily
@@ -161,10 +182,16 @@ Item {
             id: list
             clip: true
             model: folders
-            anchors { top: pathRow.bottom; left: parent.left; right: parent.right
-                      bottom: buttons.top
-                      topMargin: Theme.spacingS; bottomMargin: Theme.spacingS
-                      leftMargin: Theme.spacingM; rightMargin: Theme.spacingM }
+            anchors {
+                top: pathRow.bottom
+                left: parent.left
+                right: parent.right
+                bottom: buttons.top
+                topMargin: Theme.spacingS
+                bottomMargin: Theme.spacingS
+                leftMargin: Theme.spacingM
+                rightMargin: Theme.spacingM
+            }
 
             delegate: HoverSurface {
                 id: row
@@ -174,14 +201,16 @@ Item {
                 width: list.width
                 height: Theme.widgetHeight
                 radius: Theme.radiusS
-                normalColor: "transparent"
-                hoverColor: Theme.hoverFillColor
                 onClicked: picker.cwd = row.filePath
 
                 Text {
-                    anchors { verticalCenter: parent.verticalCenter
-                              left: parent.left; right: parent.right
-                              leftMargin: 10; rightMargin: 10 }
+                    anchors {
+                        verticalCenter: parent.verticalCenter
+                        left: parent.left
+                        right: parent.right
+                        leftMargin: 10
+                        rightMargin: 10
+                    }
                     text: row.fileName
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.textLabel
@@ -203,8 +232,12 @@ Item {
         Row {
             id: buttons
             spacing: Theme.spacingS
-            anchors { bottom: parent.bottom; right: parent.right
-                      bottomMargin: Theme.spacingM; rightMargin: Theme.spacingM }
+            anchors {
+                bottom: parent.bottom
+                right: parent.right
+                bottomMargin: Theme.spacingM
+                rightMargin: Theme.spacingM
+            }
 
             HoverSurface {
                 implicitWidth: cancelLabel.implicitWidth + 28
