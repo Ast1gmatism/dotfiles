@@ -42,15 +42,15 @@ Column {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onClicked: (mouse) => {
+                onClicked: mouse => {
                     if (mouse.button === Qt.LeftButton) {
-                        trayItem.modelData.activate()
+                        trayItem.modelData.activate();
                     } else if (mouse.button === Qt.RightButton) {
                         // FIXME: определиться с консистентностью — TrayWidget не использует
                         // StyleButton/WidgetButton, т.к. нужна обработка правого клика.
                         // Либо расширить WidgetButton под это, либо явно оставить TrayWidget особым случаем.
                         if (trayItem.modelData.hasMenu)
-                            mainPopup.toggle(trayMenuComponent, trayItem, 10)
+                            mainPopup.toggle(trayMenuComponent, trayItem, 10);
                     }
                 }
             }

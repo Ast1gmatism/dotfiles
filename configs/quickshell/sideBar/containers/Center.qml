@@ -18,11 +18,34 @@ Item {
             strokeColor: Theme.glassBorder
             strokeWidth: 1
             startY: -r
-            PathQuad { relativeX:  r; relativeY: r; relativeControlX:  0; relativeControlY: r }
-            PathQuad { relativeX:  r; relativeY: r; relativeControlX:  r; relativeControlY: 0 }
-            PathLine { relativeX: 0; relativeY: inner.height + pad * 2 - 2 * r}
-            PathQuad { relativeX: -r; relativeY: r; relativeControlX:  0; relativeControlY: r }
-            PathQuad { relativeX: -r; relativeY: r; relativeControlX: -r; relativeControlY: 0 }
+            PathQuad {
+                relativeX: r
+                relativeY: r
+                relativeControlX: 0
+                relativeControlY: r
+            }
+            PathQuad {
+                relativeX: r
+                relativeY: r
+                relativeControlX: r
+                relativeControlY: 0
+            }
+            PathLine {
+                relativeX: 0
+                relativeY: inner.height + pad * 2 - 2 * r
+            }
+            PathQuad {
+                relativeX: -r
+                relativeY: r
+                relativeControlX: 0
+                relativeControlY: r
+            }
+            PathQuad {
+                relativeX: -r
+                relativeY: r
+                relativeControlX: -r
+                relativeControlY: 0
+            }
         }
     }
 

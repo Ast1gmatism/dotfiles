@@ -16,10 +16,26 @@ Item {
             fillColor: Theme.glassContainer
             strokeColor: Theme.glassBorder
             strokeWidth: 1
-            PathLine { relativeX: width; relativeY: 0}
-            PathLine { relativeX: 0; relativeY: outer.height + pad - r}
-            PathQuad { relativeX: -r; relativeY: r; relativeControlX:  0; relativeControlY: r }
-            PathQuad { relativeX: -r; relativeY: r; relativeControlX: -r; relativeControlY: 0 }
+            PathLine {
+                relativeX: width
+                relativeY: 0
+            }
+            PathLine {
+                relativeX: 0
+                relativeY: outer.height + pad - r
+            }
+            PathQuad {
+                relativeX: -r
+                relativeY: r
+                relativeControlX: 0
+                relativeControlY: r
+            }
+            PathQuad {
+                relativeX: -r
+                relativeY: r
+                relativeControlX: -r
+                relativeControlY: 0
+            }
         }
     }
 
@@ -40,10 +56,26 @@ Item {
                     strokeColor: Theme.glassBorder
                     strokeWidth: 1
 
-                    PathLine { relativeX: width; relativeY: 0}
-                    PathLine { relativeX:  0; relativeY: inner.height + pad - r}
-                    PathQuad { relativeX: -r; relativeY: r; relativeControlX:  0; relativeControlY: r }
-                    PathQuad { relativeX: -r; relativeY: r; relativeControlX: -r; relativeControlY: 0 }
+                    PathLine {
+                        relativeX: width
+                        relativeY: 0
+                    }
+                    PathLine {
+                        relativeX: 0
+                        relativeY: inner.height + pad - r
+                    }
+                    PathQuad {
+                        relativeX: -r
+                        relativeY: r
+                        relativeControlX: 0
+                        relativeControlY: r
+                    }
+                    PathQuad {
+                        relativeX: -r
+                        relativeY: r
+                        relativeControlX: -r
+                        relativeControlY: 0
+                    }
                 }
             }
 

@@ -13,8 +13,8 @@ Item {
         id: btn
         buttonVisible: true
         iconSource: {
-            return Theme.iconsPath + "cachyos.svg"
+            return Theme.iconsPath + "cachyos.svg";
         }
-        onClicked: console.log("Under construction!") // TODO: подлючить AudioHub 
+        onClicked: console.log("Under construction!") // TODO: подлючить AudioHub
     }
 }

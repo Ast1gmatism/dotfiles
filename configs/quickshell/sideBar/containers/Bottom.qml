@@ -9,7 +9,7 @@ Item {
 
     width: Theme.sideBarWidth
     height: outer.height + pad
-    
+
     Shape {
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
@@ -17,10 +17,26 @@ Item {
             fillColor: Theme.glassContainer
             strokeColor: Theme.glassBorder
             strokeWidth: 1
-            PathQuad { relativeX:  r; relativeY: r; relativeControlX:  0; relativeControlY: r }
-            PathQuad { relativeX:  r; relativeY: r; relativeControlX:  r; relativeControlY: 0 }
-            PathLine { relativeX: 0; relativeY: outer.height + pad * 2 - r}
-            PathLine { relativeX: -width; relativeY: 0}
+            PathQuad {
+                relativeX: r
+                relativeY: r
+                relativeControlX: 0
+                relativeControlY: r
+            }
+            PathQuad {
+                relativeX: r
+                relativeY: r
+                relativeControlX: r
+                relativeControlY: 0
+            }
+            PathLine {
+                relativeX: 0
+                relativeY: outer.height + pad * 2 - r
+            }
+            PathLine {
+                relativeX: -width
+                relativeY: 0
+            }
         }
     }
 
@@ -29,7 +45,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 4
-        
+
         TrayWidget {}
         Item {
             width: Theme.sideBarWidth
@@ -44,10 +60,26 @@ Item {
                     strokeColor: Theme.glassBorder
                     strokeWidth: 1
 
-                    PathQuad { relativeX:  r; relativeY: r; relativeControlX:  0; relativeControlY: r }
-                    PathQuad { relativeX:  r; relativeY: r; relativeControlX:  r; relativeControlY: 0 }
-                    PathLine { relativeX: 0; relativeY: inner.height + pad * 2 - r}
-                    PathLine { relativeX: -width; relativeY: 0}
+                    PathQuad {
+                        relativeX: r
+                        relativeY: r
+                        relativeControlX: 0
+                        relativeControlY: r
+                    }
+                    PathQuad {
+                        relativeX: r
+                        relativeY: r
+                        relativeControlX: r
+                        relativeControlY: 0
+                    }
+                    PathLine {
+                        relativeX: 0
+                        relativeY: inner.height + pad * 2 - r
+                    }
+                    PathLine {
+                        relativeX: -width
+                        relativeY: 0
+                    }
                 }
             }
 

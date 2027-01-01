@@ -5,7 +5,7 @@ import qs.popups.content
 Item {
     id: root
     width: Theme.sideBarWidth
-    height: Theme.sideBarWidth 
+    height: Theme.sideBarWidth
 
     Component {
         id: menuContent
@@ -19,7 +19,7 @@ Item {
         sourceSize.width: 26
         sourceSize.height: 26
     }
-    
+
     MouseArea {
         id: mouseArea
         anchors.fill: parent
