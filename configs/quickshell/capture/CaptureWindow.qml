@@ -1,10 +1,9 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Wayland
 import Quickshell.Io
 import QtQuick
 import QtQuick.Controls
-import QtCore
-import Quickshell.Wayland
 import QtQuick.Shapes
 import qs.singletons
 import qs.components
