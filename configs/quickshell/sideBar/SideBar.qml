@@ -31,7 +31,7 @@ PanelWindow {
 
     Center {
         anchors {
-            centerIn: parent
+            verticalCenter: parent.verticalCenter
             left: parent.left
             right: parent.right
         }
@@ -44,8 +44,8 @@ PanelWindow {
             right: parent.right
         }
     }
-    HoverIndicator {                    // после Top, Center и Bottom
-        target: mainPanel.hoveredWidget ?? mainPopup.anchorItem
+    HoverIndicator {
+        target: mainPanel.hoveredWidget
     }
 
     MainPopup {

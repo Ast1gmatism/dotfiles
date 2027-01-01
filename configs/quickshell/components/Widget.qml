@@ -12,6 +12,21 @@ Item {
     implicitWidth: Theme.sideBarWidth
     implicitHeight: holder.height + 8
 
+    Rectangle {
+        anchors.left: parent.left
+        width: 3
+        height: parent.height
+        radius: width / 2
+        color: Theme.accentColor
+        opacity: mainPopup.anchorItem === root ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 150
+            }
+        }
+    }
+
     Item {
         id: holder
         anchors.centerIn: parent

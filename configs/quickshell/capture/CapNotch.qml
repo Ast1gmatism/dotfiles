@@ -30,49 +30,14 @@ Item {
     }
 
     // ── Фигура чёлки ──────────────────────────────────────────────────────────
-    Shape {
-        anchors.fill: parent
-        preferredRendererType: Shape.CurveRenderer
-
-        ShapePath {
-            fillColor: Theme.glassGroup
-            strokeColor: Theme.glassBorder
-            strokeWidth: 1
-
-            startX: 0
-            startY: 0
-
-            PathQuad {
-                relativeX: notch.r
-                relativeY: notch.r
-                relativeControlX: notch.r
-                relativeControlY: 0
-            }
-            PathQuad {
-                relativeX: notch.r
-                relativeY: notch.r
-                relativeControlX: 0
-                relativeControlY: notch.r
-            }
-
-            PathLine {
-                relativeX: notch.bodyWidth - 2 * notch.r
-                relativeY: 0
-            }
-
-            PathQuad {
-                relativeX: notch.r
-                relativeY: -notch.r
-                relativeControlX: notch.r
-                relativeControlY: 0
-            }
-            PathQuad {
-                relativeX: notch.r
-                relativeY: -notch.r
-                relativeControlX: 0
-                relativeControlY: -notch.r
-            }
-        }
+    ContainerShape {
+        anchors.centerIn: parent
+        width: notch.height        // толщина (до поворота это ширина)
+        height: notch.bodyWidth    // длина без волн
+        rotation: 90
+        curveTop: true
+        curveBottom: true
+        fillColor: Theme.glassGroup
     }
 
     // ── Кнопка-иконка ──────────────────────────────────────────────────────

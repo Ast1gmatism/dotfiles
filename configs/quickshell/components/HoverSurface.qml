@@ -17,7 +17,8 @@ Rectangle {
     property int animDuration: 120
 
     signal clicked
-    property bool hovered: enabled && hoverHandler.hovered
+    property bool hovered: enabled && hoverHandler.hovered && (!mouseArea.pressed || mouseArea.containsMouse)
+    readonly property bool containsPress: mouseArea.containsPress
 
     HoverHandler {
         id: hoverHandler
@@ -40,6 +41,7 @@ Rectangle {
     }
 
     MouseArea {
+        id: mouseArea
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()

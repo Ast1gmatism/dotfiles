@@ -201,20 +201,13 @@ HoverSurface {
         }
     }
 
-    MouseArea {
-        id: tileArea
-        anchors.fill: parent
-
-        cursorShape: Qt.PointingHandCursor
-
-        onPressedChanged: {
-            if (pressed) {
-                if (!tile.confirmationPending)
-                    fillAnim.start();
-            } else if (fillAnim.running) {
-                fillAnim.stop();
-                tile.holdT = 0;
-            }
+    onContainsPressChanged: {
+        if (containsPress) {
+            if (!tile.confirmationPending)
+                fillAnim.start();
+        } else if (fillAnim.running) {
+            fillAnim.stop();
+            tile.holdT = 0;
         }
     }
 }
