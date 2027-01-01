@@ -1,20 +1,32 @@
 import QtQuick
-import qs.singletons
-import qs.components
 import qs.theme
 
 Item {
     id: root
-    // FIXME: заглушка, дублирует иконку MenuWidget. Переработать в Audio Hub (визуализатор)
-    implicitWidth: btn.width
-    implicitHeight: btn.height
+    // TODO: мокап, позже Audio Hub с живым визуализатором
+    implicitWidth: 24
+    implicitHeight: bars.implicitHeight
 
-    StyleButton {
-        id: btn
-        buttonVisible: true
-        iconSource: {
-            return Theme.iconsPath + "cachyos.svg";
+    Column {
+        id: bars
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 2
+
+        Repeater {
+            model: [12, 20, 8, 16, 22, 10, 18, 6, 14, 9]
+
+            Rectangle {
+                required property int modelData
+
+                width: modelData
+                height: 2
+                radius: 1
+                color: Theme.foregroundColor
+            }
         }
-        onClicked: console.log("Under construction!") // TODO: подлючить AudioHub
+    }
+
+    TapHandler {
+        onTapped: console.log("Under construction!") // TODO: подключить AudioHub
     }
 }

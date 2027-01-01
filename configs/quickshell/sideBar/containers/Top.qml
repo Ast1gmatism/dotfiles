@@ -17,7 +17,7 @@ Item {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        spacing: 4
+        spacing: pad
 
         Item {
             width: parent.width
@@ -34,11 +34,16 @@ Item {
                 anchors.top: parent.top
                 anchors.topMargin: pad
                 anchors.horizontalCenter: parent.horizontalCenter
+                spacing: pad
 
                 MenuWidget {}
                 WorkspacesWidget {}
             }
         }
-        // AudioWidget {}
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            AudioWidget {}
+        }
     }
 }
