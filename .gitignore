@@ -8,3 +8,4 @@ configs/hypr/hyprpaper.conf
 preview
 
 configs/quickshell/settings.json
+.qmlls.ini
